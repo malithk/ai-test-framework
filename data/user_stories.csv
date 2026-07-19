@@ -1,0 +1,3 @@
+story_id,title,user_story,acceptance_criteria,priority,tags
+US_LOGIN_001,Valid login,"As an administrator, I want to log in so that I can access the OrangeHRM dashboard","Given the login page is displayed; When valid username and password are entered; Then the dashboard must be displayed",High,"login,authentication,smoke"
+US_LOGIN_002,Invalid login,"As a user, I want to receive a clear error when invalid credentials are entered","Invalid credentials must not allow access; An error message must be displayed; Password must remain masked",High,"login,negative,security"

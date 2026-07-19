@@ -1,0 +1,296 @@
+[
+  {
+    "story_id": "US_LOGIN_001",
+    "assumptions": [],
+    "missing_requirements": [],
+    "coverage_summary": {
+      "positive_functional_tests": 3,
+      "negative_tests": 2,
+      "field_validation": 1,
+      "boundary_value_analysis": 1,
+      "equivalence_partitioning": 1,
+      "decision_table_testing": 0,
+      "state_transition_testing": 0,
+      "error_guessing": 0,
+      "authentication_and_authorization": 1,
+      "session_management": 0,
+      "input_validation_and_injection_risks": 0,
+      "sensitive_data_exposure": 0,
+      "accessibility": 0,
+      "performance": 0,
+      "browser_compatibility": 0,
+      "recovery_and_reliability": 0,
+      "usability": 1
+    },
+    "test_cases": [
+      {
+        "test_id": "TC_US_LOGIN_001_01",
+        "story_id": "US_LOGIN_001",
+        "title": "Valid Login with Correct Credentials",
+        "objective": "Verify that the user can log in successfully using valid credentials.",
+        "category": "functional",
+        "technique": "positive_functional_testing",
+        "priority": "high",
+        "risk": "low",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Navigate to the login page.",
+            "expected_result": "The login page is displayed."
+          },
+          {
+            "step_number": 2,
+            "action": "Enter valid username and password in the respective fields.",
+            "expected_result": "The user is redirected to the OrangeHRM dashboard."
+          }
+        ],
+        "expected_result": "The dashboard must be displayed after entering valid credentials.",
+        "automation_suitability": "yes",
+        "automation_reason": "Automated functional testing of login with valid credentials can be easily implemented using Selenium or similar tools.",
+        "security_notes": null
+      },
+      {
+        "test_id": "TC_US_LOGIN_001_02",
+        "story_id": "US_LOGIN_001",
+        "title": "Invalid Login with Incorrect Password",
+        "objective": "Verify that the user cannot log in using an incorrect password.",
+        "category": "negative",
+        "technique": "negative_testing",
+        "priority": "high",
+        "risk": "medium",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Navigate to the login page.",
+            "expected_result": "The login page is displayed."
+          },
+          {
+            "step_number": 2,
+            "action": "Enter valid username and an incorrect password in the respective fields.",
+            "expected_result": "An error message indicating incorrect credentials should be displayed."
+          }
+        ],
+        "expected_result": "The user should not be able to log in with an incorrect password.",
+        "automation_suitability": "yes",
+        "automation_reason": "Automated negative testing of login with invalid passwords can be easily implemented using Selenium or similar tools.",
+        "security_notes": null
+      },
+      {
+        "test_id": "TC_US_LOGIN_001_03",
+        "story_id": "US_LOGIN_001",
+        "title": "Field Validation for Username and Password",
+        "objective": "Verify that the fields are validated correctly.",
+        "category": "validation",
+        "technique": "field_validation",
+        "priority": "high",
+        "risk": "low",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Navigate to the login page.",
+            "expected_result": "The login page is displayed."
+          },
+          {
+            "step_number": 2,
+            "action": "Enter an empty username and a valid password in the respective fields.",
+            "expected_result": "An error message should be displayed indicating that the username field cannot be left blank."
+          },
+          {
+            "step_number": 3,
+            "action": "Enter a valid username and an empty password in the respective fields.",
+            "expected_result": "An error message should be displayed indicating that the password field cannot be left blank."
+          }
+        ],
+        "expected_result": "The fields must validate correctly, displaying appropriate error messages when necessary.",
+        "automation_suitability": "yes",
+        "automation_reason": "Automated validation testing can be implemented using Selenium or similar tools to check for correct error messages.",
+        "security_notes": null
+      },
+      {
+        "test_id": "TC_US_LOGIN_001_04",
+        "story_id": "US_LOGIN_001",
+        "title": "Boundary Value Analysis for Password Length",
+        "objective": "Verify that the password length is within acceptable limits.",
+        "category": "validation",
+        "technique": "boundary_value_analysis",
+        "priority": "high",
+        "risk": "low",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Navigate to the login page.",
+            "expected_result": "The login page is displayed."
+          },
+          {
+            "step_number": 2,
+            "action": "Enter a password with less than the minimum allowed length in the password field.",
+            "expected_result": "An error message should be displayed indicating that the password must be at least X characters long."
+          },
+          {
+            "step_number": 3,
+            "action": "Enter a password with more than the maximum allowed length in the password field.",
+            "expected_result": "An error message should be displayed indicating that the password cannot exceed Y characters."
+          }
+        ],
+        "expected_result": "The system must enforce minimum and maximum password lengths correctly.",
+        "automation_suitability": "yes",
+        "automation_reason": "Automated boundary value analysis can be implemented using Selenium or similar tools to check for correct error messages.",
+        "security_notes": null
+      },
+      {
+        "test_id": "TC_US_LOGIN_001_05",
+        "story_id": "US_LOGIN_001",
+        "title": "Usability - Login with Empty Fields",
+        "objective": "Verify that the user is prompted to fill in all required fields.",
+        "category": "usability",
+        "technique": "usability",
+        "priority": "high",
+        "risk": "low",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Navigate to the login page.",
+            "expected_result": "The login page is displayed."
+          },
+          {
+            "step_number": 2,
+            "action": "Click on the 'Login' button without entering any credentials.",
+            "expected_result": "An error message should be displayed indicating that all fields must be filled in before logging in."
+          }
+        ],
+        "expected_result": "The system must prompt the user to fill in all required fields before allowing login.",
+        "automation_suitability": "yes",
+        "automation_reason": "Automated usability testing can be implemented using Selenium or similar tools to check for correct error messages and field validation.",
+        "security_notes": null
+      }
+    ]
+  },
+  {
+    "story_id": "US_LOGIN_002",
+    "assumptions": [],
+    "missing_requirements": [],
+    "coverage_summary": {
+      "positive_functional_tests": 0,
+      "negative_tests": 3,
+      "field_validation": 1,
+      "boundary_value_analysis": 0,
+      "equivalence_partitioning": 0,
+      "decision_table_testing": 0,
+      "state_transition_testing": 0,
+      "error_guessing": 0,
+      "authentication_and_authorization": 0,
+      "session_management": 0,
+      "input_validation_and_injection_risks": 1,
+      "sensitive_data_exposure": 0,
+      "accessibility": 0,
+      "performance": 0,
+      "browser_compatibility": 0,
+      "recovery_and_reliability": 0,
+      "usability": 0
+    },
+    "test_cases": [
+      {
+        "test_id": "TC_US_LOGIN_002_01",
+        "story_id": "US_LOGIN_002",
+        "title": "Invalid username and valid password",
+        "objective": "Verify that the system displays an error message when a user enters an invalid username with a valid password.",
+        "category": "negative",
+        "technique": "Negative testing",
+        "priority": "high",
+        "risk": "medium",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Enter an invalid username and a valid password in the login form.",
+            "expected_result": "The system should display an error message indicating that the username is incorrect."
+          }
+        ],
+        "expected_result": "An error message 'Invalid username' or similar is displayed, and the password field remains masked.",
+        "automation_suitability": "partial",
+        "automation_reason": "Selenium can be used to automate this test case, but it requires manual validation of the error message content.",
+        "security_notes": null
+      },
+      {
+        "test_id": "TC_US_LOGIN_002_02",
+        "story_id": "US_LOGIN_002",
+        "title": "Valid username and invalid password",
+        "objective": "Verify that the system displays an error message when a user enters a valid username with an invalid password.",
+        "category": "negative",
+        "technique": "Negative testing",
+        "priority": "high",
+        "risk": "medium",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Enter a valid username and an invalid password in the login form.",
+            "expected_result": "The system should display an error message indicating that the password is incorrect."
+          }
+        ],
+        "expected_result": "An error message 'Invalid password' or similar is displayed, and the password field remains masked.",
+        "automation_suitability": "partial",
+        "automation_reason": "Selenium can be used to automate this test case, but it requires manual validation of the error message content.",
+        "security_notes": null
+      },
+      {
+        "test_id": "TC_US_LOGIN_002_03",
+        "story_id": "US_LOGIN_002",
+        "title": "Invalid username and invalid password",
+        "objective": "Verify that the system displays an error message when a user enters both an invalid username and an invalid password.",
+        "category": "negative",
+        "technique": "Negative testing",
+        "priority": "high",
+        "risk": "medium",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Enter an invalid username and an invalid password in the login form.",
+            "expected_result": "The system should display error messages indicating that both the username and password are incorrect."
+          }
+        ],
+        "expected_result": "Two separate error messages 'Invalid username' and 'Invalid password' or similar are displayed, and the password field remains masked.",
+        "automation_suitability": "partial",
+        "automation_reason": "Selenium can be used to automate this test case, but it requires manual validation of the error message content.",
+        "security_notes": null
+      },
+      {
+        "test_id": "TC_US_LOGIN_002_04",
+        "story_id": "US_LOGIN_002",
+        "title": "Password field validation",
+        "objective": "Verify that the password field remains masked when invalid credentials are entered.",
+        "category": "validation",
+        "technique": "Field validation",
+        "priority": "high",
+        "risk": "low",
+        "preconditions": [],
+        "test_data": {},
+        "steps": [
+          {
+            "step_number": 1,
+            "action": "Enter an invalid username and a valid password in the login form.",
+            "expected_result": "The password field should remain masked."
+          }
+        ],
+        "expected_result": "The password field remains masked, and no characters are visible.",
+        "automation_suitability": "yes",
+        "automation_reason": "Selenium can be used to verify that the password field is masked.",
+        "security_notes": null
+      }
+    ]
+  }
+]

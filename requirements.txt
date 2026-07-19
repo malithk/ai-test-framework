@@ -1,0 +1,12 @@
+selenium
+pytest
+pytest-xdist
+pytest-rerunfailures
+pytest-html
+allure-pytest
+pydantic
+ollama
+langgraph
+python-dotenv
+pyyaml
+tenacity
